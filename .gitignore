@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+
+# compiler dumps
+*.mlir
+*.ptx
+*.ttir
+*.ttgir
+*.llir
+*.cubin
+
+# keep reference artifacts
+!artifacts/*.mlir
+!artifacts/*.ptx

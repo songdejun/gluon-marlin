@@ -1,0 +1,13 @@
+name: triton-dev
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - torch>=2.8
+      - triton>=3.5
+      - vllm>=0.30
+      - pytest

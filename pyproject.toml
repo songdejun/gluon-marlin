@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gluon-marlin"
+version = "0.1.0"
+description = "Triton and Gluon implementations of the Marlin W4A16 GEMM kernel, benchmarked against vLLM"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.8",
+  "triton>=3.5",
+  "vllm>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["ops"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
