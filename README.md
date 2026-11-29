@@ -19,17 +19,6 @@
 └── pyproject.toml
 ```
 
-## 环境
-
-运行代码使用 conda 环境 `triton-dev`：
-
-```bash
-conda activate triton-dev
-```
-
-环境内已有：`torch 2.13 / triton 3.9 / vllm 0.30`。如需重建：
-`conda env create -f environment.yml`（或 `pip install -e ".[dev]"`）。
-
 ## 使用
 
 ```bash
@@ -73,7 +62,7 @@ c = gluon_marlin_gemm(
   `DistributedLinearLayout`，使权重解包后的寄存器布局直接匹配 `mma_v2` 的 B 操作数，
   并用 `inline_asm_elementwise` 里的 `lop3 + sub.f16x2` 完成 4bit → fp16 的反量化，省去转换开销。
 
-## 参考数据（RTX 5060 Ti, 36 SMs, `group_size=128`）
+## 参考数据（RTX 5060 Ti, 36 SMs, 3.9.0+gitb5c80913，`group_size=128`）
 
 | shape | triton | gluon | vLLM |
 |---|---|---|---|
